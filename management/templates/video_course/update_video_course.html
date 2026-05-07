@@ -1,0 +1,197 @@
+{% extends "layout_admin.html" %}
+{% block title %}Update video{% endblock %}
+{% block content %}
+{% load static %}
+<div class="container pt-6">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <div class="card-group">
+                <div class="card p-4">
+                    <div class="card-body">
+                        <h1>Update Video</h1>
+                        <p class="text-muted pt-2 pb-2"></p>
+                        <form method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <div class="col-md-2">
+                                            <div class="input-group">
+                                                <label>Title: </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-10">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                                                {{form.title}}
+                                            </div>
+                                            <p class="text-danger mb-3 mt-2" id="error_title">
+                                                {% for error in form.title.errors %}
+                                                    {{ error }}
+                                                {% endfor %}   
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-2">
+                                            <div class="input-group">
+                                                <label>Description: </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-10">
+                                            <div class="input-group">
+                                                {{ form.media }}
+                                                {{ form.description }}
+                                            </div>
+                                            <p class="text-danger mb-3 mt-2" id="error_description">
+                                                {% for error in form.description.errors %}
+                                                    {{ error }}
+                                                {% endfor %}   
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-2 align-self-center">
+                                            <div class="input-group">
+                                                <label>Slug: </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-10">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend slug"><span class="input-group-text"></span></div>
+                                                {{form.slug}}
+                                            </div>
+
+                                            <p class="text-danger mb-3 mt-2" id="error_slug">    
+                                                {% for error in form.slug.errors %}
+                                                    {{ error }}
+                                                {% endfor %}   
+                                            </p>
+
+                                            <script>
+                                                function slugify(text)
+                                                {
+                                                    return text.toString().toLowerCase()
+                                                    .replace(/\s+/g, '-')           // Replace spaces with -
+                                                    .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
+                                                    .replace(/\-\-+/g, '-')         // Replace multiple - with single -
+                                                    .replace(/^-+/, '')             // Trim - from start of text
+                                                    .replace(/-+$/, '');            // Trim - from end of text
+                                                }
+                                                $( "#name_slug" )
+                                                .keyup(function() {
+                                                    var value = slugify($( this ).val()) ;
+                                                    $( "#slug" ).val(value)
+                                                })
+                                                .keyup();
+                                            </script>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mt-3">
+                                        <div class="col-md-2 ">
+                                            <div class="input-group">
+                                                <label>Category: </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-10">
+                                            <div class="input-group">
+                                                {{form.category_course}}
+                                            </div>
+                                            <p class="text-danger mb-3 mt-2" id="error_category_course">
+                                                {% for error in form.category_course.errors %}
+                                                    {{ error }}
+                                                {% endfor %}   
+                                            </p>
+                                        </div>
+                                        
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-2 align-self-center">
+                                            <div class="input-group">
+                                                <label>Video: </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-10">
+                                            <div class="">
+                                                {% if item.path_video %}
+                                                    <label>Currently: <a target="blank" href="{{item.path_video.url}}">{{item.path_video}}</a></label>
+                                                {% endif %}<br>
+                                                <label>Change: </label>
+                                                {{form.path_video}}
+                                            </div>
+                                            <p class="text-danger mb-3 mt-2" id="error_path_video">
+                                                {% for error in form.path_video.errors %}
+                                                    {{ error }}
+                                                {% endfor %}   
+                                            </p>
+                                        </div>
+                                        <input type="hidden" id="id_lastModify" name="lastModify" value="">
+                                        <input type="hidden" id="id_size" name="size" value="">
+                                        <script>
+                                            $('#id_path_video').on("change", function(event){ 
+                                                var file = this.files[0];
+                                                $('#id_lastModify').attr('value', file.lastModified)
+                                                $('#id_size').attr('value', file.size)
+                                            });
+                                        </script>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-2 align-self-center">
+                                            <div class="input-group">
+                                                <label>Thumb Image: </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-10">
+                                            <div class="">
+                                                {% if item.path_thumb %}
+                                                    <label>Currently: <a target="blank" href="{{item.path_thumb.url}}">{{item.path_thumb}}</a></label>
+                                                {% endif %}<br>
+                                                    <label>Change: </label>
+                                                {{form.path_thumb}}
+                                            </div>
+                                            <p class="text-danger mb-3 mt-2" id="error_path_thumb">
+                                                {% for error in form.path_thumb.errors %}
+                                                    {{ error }}
+                                                {% endfor %}   
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-2">
+                                        </div>
+                                        <div class="col-md-10">
+                                            <img src="{{item.path_thumb.url}}" alt="{{item.path_thumb}}" width="200" height="auto"> 
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>               
+                            <div class="row mt-3">
+                                    <div class="col-8 float-left">
+                                    {% for message in messages %}
+                                    {% if message.level == 25 %}
+                                        <p class="text-success mt-2">{{message}}</p>
+                                    {% elif message.level == 40 %}
+                                        <p class="text-danger">{{message}}</p>
+                                    {% endif %}
+                                    {% endfor %}
+                                </div>
+                                <div class="col-2">
+                                    <a href="{% url 'video_course_list_all_view' %}" class="btn btn-light btn-save-membership float-right">Back</a>
+                                </div>
+                                <div class="col-2">
+                                    <button class="btn btn-primary btn-save-membership float-right" type="submit" name="btn_save_video">Save</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock  %}

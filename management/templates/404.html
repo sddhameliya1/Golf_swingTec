@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}
+
+{% block title %}Golf Tec - 404 Not Found{% endblock %}
+
+{% block content %}
+{% load static %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="clearfix">
+        <div class="text-center pt-4 pb-4"><img src="{% static 'img/golftec_logo_clean.png'%}" class="c-sidebar-brand-full" height="50"></div>
+        <h1 class="float-left display-3 mr-4">404</h1>
+        <h4 class="pt-3">Oops! You're lost.</h4>
+        <p class="text-muted">The page you are looking for was not found.</p>
+      </div>
+  </div>
+</div>
+{% endblock  %}
+
+   

@@ -1,0 +1,210 @@
+{% extends "layout_admin.html" %}
+{% block title %}List User{% endblock %}
+{% block content %}
+{% load static %}
+<div class="row">
+    <div class="col-md-12">
+      <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-2 align-self-center d-none">
+                        Search in List User
+                    </div>
+                    <div class="col-6">
+                        <form action="{% url 'search-user' %}" method="GET">
+                            <div class="row">
+                                <div class="col-5">
+                                    <input name="q" class="form-control w-100" type="text" placeholder="Search" aria-label="Search" value='{{search_query}}'>
+                                </div>
+                                <div class="col-4">
+                                    <button class="btn btn-primary px-3 btn-save" type="submit">Search</button>
+                                </div>
+                            </div>
+                        </form>
+                        <!-- Form filter -->
+                        <form action="{% url 'filter-user' %}" method="GET" class="d-none">
+                            <div class="row justify-content-end">
+                            <div class="col-md-3 mt-3">
+                                <label for="">Coach: </label>
+                                {% if is_getCoach %}
+                                    <input name="coach" type="checkbox" class="ml-3" id="filledInCheckboxDisabled" checked>
+                                {% else %}
+                                    <input name="coach" type="checkbox" class="ml-3" id="filledInCheckboxDisabled">
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 mt-3">
+                                <label for="">Member: </label>
+                                {% if is_getMember %}
+                                    <input name="member" type="checkbox" class="ml-3" id="filledInCheckboxDisabled" checked>
+                                {% else %}
+                                    <input name="member" type="checkbox" class="ml-3" id="filledInCheckboxDisabled">
+                                {% endif %}
+                            </div>
+                            <div class="col-md-2 d-flex justify-content-end">
+                                <button class="btn btn-primary px-3 btn-filter" type="submit">Filter</button>
+                            </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        {% for message in messages %}
+                            {% if message.level == 25 %}
+                            <p class="text-success mb-0 pb-0">{{message}}</p>
+                            {% elif message.level == 40 %}
+                            <p class="text-danger mb-0 pb-0">{{message}}</p>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <table class="table table-responsive-sm table-hover table-outline mb-0 ">
+                    <thead class="thead-light">
+                    <tr>
+                        <th>Email</th>
+                        <th class="text-center">First name</th>
+                        <th class="text-center">Last name</th>
+                        <!-- Col-active -->
+                        <th class="text-center d-none">Is Active</th>
+                        <th class="text-center"></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% if users %}
+                        {% for user in users %}
+                        <tr>
+                            <td>
+                                <div>{{user.email}}</div>
+                            </td>
+                            <td class="text-center">
+                                <div>{{user.first_name}}</div>   
+                            </td>
+                            <td class="text-center">
+                                <div>{{user.last_name}}</div>   
+                            </td>
+                            <!-- Col-active -->
+                            <td class="text-center d-none" >
+                            {% if user.is_active %}
+                                <input type="checkbox" class="filled-in" id="filledInCheckboxDisabled" checked disabled>
+                            {% else %}
+                                <input type="checkbox" class="filled-in" id="filledInCheckboxDisabled" disabled>
+                            {% endif %}
+                            </td>
+                            <td class="text-right">
+                                <a class="btn btn-primary btn-sm" href="{% url 'profile-user' id=user.id %}" >View | Update</a>
+                                <a class="btn btn-danger btn-sm delete-user" href="{% url 'delete-user' id=user.id %}">Delete</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                        <td colspan="5" class="text-center lead">No data</td>
+                        </tr>
+                    {% endif %}
+                    <script type="text/javascript">
+                        $('a.delete-user').confirm('Are you sure you want to delete this user?', 'Warning!');
+                        $('a.delete-user').confirm({
+                            buttons: {
+                                hey: function(){
+                                    location.href = this.$target.attr('href');
+                                }
+                            }
+                        });
+                    </script>  
+                    </tbody>
+                </table>
+                <div class="table-responsive d-none">
+                <table class="table table-hover table-bordered table-responsive-sm table-outline mb-0" id="job-table">
+                    <thead class="border">
+                        <tr class="text-center border">
+                            <!-- <th class="col-1" scope="row">Id</th> -->
+                            <th class="col-4" scope="col">Email</th>
+                            <th class="col-3" scope="col">First name</th>
+                            <th class="col-3" scope="col">Last name</th>
+                            <!-- Col-active -->
+                            <th class="col-2" scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-center tableBody">
+                        {% if users %}
+                            {% for user in users %}
+                            <tr>
+                                <!-- <td class="text-center"> {{user.pk}} </td> -->
+                                <td class="text-left">
+                                    {{user.email}}
+                                </td>
+                                <td class="">
+                                    {{user.first_name}}
+                                </td>
+                                <td class="">
+                                    {{user.last_name}}
+                                </td>
+                                <!-- Col-active -->
+                                <td class="text-center d-none" >
+                                {% if user.is_active %}
+                                    <input type="checkbox" class="filled-in" id="filledInCheckboxDisabled" checked disabled>
+                                {% else %}
+                                    <input type="checkbox" class="filled-in" id="filledInCheckboxDisabled" disabled>
+                                {% endif %}
+                                </td>
+                                <td class="text-center">
+                                    <a class="btn btn-primary btn-sm" href="{% url 'profile-user' id=user.id %}" >View | Update</a>
+                                    <a class="btn btn-danger btn-sm delete-user" href="{% url 'delete-user' id=user.id %}">Delete</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                            <td colspan="5" class="text-center lead">No data</td>
+                            </tr>
+                        {% endif %}
+                        <script type="text/javascript">
+                            $('a.delete-user').confirm('Are you sure you want to delete this user?', 'Warning!');
+                            $('a.delete-user').confirm({
+                                buttons: {
+                                    hey: function(){
+                                        location.href = this.$target.attr('href');
+                                    }
+                                }
+                            });
+                        </script>  
+                    </tbody>
+                </table>
+                </div>
+                <nav aria-label="Page navigation example">
+                    {% if users.has_other_pages %}
+                    <ul class="pagination mt-3 justify-content-end">
+                        {% if users.has_previous %}
+                            <li class="page-item"><a class="page-link page-previous" href='?{{ parameter }}&page={{ users.previous_page_number }}'>&laquo;</a></li>
+                        {% else %}
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1"><span>&laquo;</span></a>
+                        </li>
+                        {% endif %}
+                        {% for i in users.paginator.page_range %}
+                            {% if users.number == i %}
+                            <li class="page-item active">
+                            <a class="page-link" href="?{{ parameter }}&page={{ i }}">{{ i }}<span class="sr-only">(current)</span></a>
+                            </li>
+                            {% else %}
+                            <li class="page-item"><a class="page-link page-number" href="?{{ parameter }}&page={{ i }}">{{ i }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+                        {% if users.has_next %}
+                            <li class="page-item"><a class="page-link page-next" href="?{{ parameter }}&page={{ users.next_page_number }}">&raquo;</a></li>
+                        {% else %}
+                        <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1"><span>&raquo;</span></a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                    {% endif %}
+                </nav>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock  %}

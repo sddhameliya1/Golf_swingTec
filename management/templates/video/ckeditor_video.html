@@ -1,0 +1,195 @@
+{% load static i18n %}
+<html>
+    <head>
+        <meta http-equiv="Content-type" content="text/html; charset=utf-8">
+        <title>CKEditor | {% trans "Select an video to embed" %}</title>
+        <link rel="stylesheet" href="{% static 'ckeditor/ckeditor_uploader/admin_base.css' %}" type="text/css" />
+        <link rel="stylesheet" href="{% static 'ckeditor/galleriffic/css/basic.css' %}" type="text/css" />
+        <link rel="stylesheet" href="{% static 'ckeditor/galleriffic/css/galleriffic-2.css' %}" type="text/css" />
+
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" integrity="sha384-zCbKRCUGaJDkqS1kPbPd7TveP5iyJE0EjAuZQTgFLD2ylzuqKfdKlfG/eSrtxUkn" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js" integrity="sha384-VHvPCCyXqtD5DqJeNxl2dtTyhF78xXNXdkwX1CZeRusQfRKp+tA7hAShOK/B/fQ2" crossorigin="anonymous"></script>
+        <!-- We only want the thunbnails to display when javascript is disabled -->
+        <script type="text/javascript">
+            document.write('<style>.noscript { display: none; }</style>');
+        </script>
+        <style type="text/css">
+            a.thumb { text-align: center; display: block; float: left; width: 75px; height: 75px; word-wrap: break-word; line-height: 1.2em; overflow: hidden; }
+            a.thumb img { display: inline-block; }
+            span.filename { color: #666; font-size: 0.95em; }
+            #container { min-width: 880px; }
+
+            .image-library .image-library-items {
+                cursor: pointer;
+                border: 1px solid transparent;
+                height: 100%;
+            }
+
+            .image-library input:checked + .image-library-items {
+                border: 1px solid #999;
+            }
+
+            .image-library .image-library-items:hover { 
+                border: 1px solid #999;
+            }
+
+            .image-library__thumb {
+                background: #f5f5f5;
+                overflow: hidden;
+                text-align: center;
+                height: 100px !important;
+                position: relative;
+            }
+
+            .image-library__thumb img {
+                width: 100%;
+                height: 100px !important;
+                object-fit: cover;
+                margin: auto;
+                background: #f5f5f5;
+            }
+
+            .image-library__title {
+                word-break: break-all;
+                padding: 0 15px;
+                font-size: 12px;
+            }
+
+            .form-check-input {
+                display: none !important;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="page">
+            <div id="container" style="width: 880px">
+                {% if files %}
+                    <h2>{% trans "Browse for the video you want, then click 'Embed Video' to continue..." %}</h2>
+                {% else %}
+                    <h2>{% trans "No video found. Upload video using the 'Video Button' dialog's 'Upload' tab." %}</h2>
+                {% endif %}
+
+                <div id="search">
+                    <form id="searchForm" class="mb-2">
+                        <div class="input-group mb-3">
+                            <input type="search" class="form-control" placeholder="Search..." name="q" id="search_input" />
+                            <div class="input-group-append">
+                              <button class="btn btn-outline-info" type="submit" id="button-addon2">Search</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div id="thumbs" class="navigation">
+                    <div class="row">
+                        <div class="col-md-3">
+                          {% for message in messages %}
+                            {% if message.level == 25 %}
+                              <p class="text-success">{{message}}</p>
+                            {% elif message.level == 40 %}
+                              <p class="text-danger">{{message}}</p>
+                            {% endif %}
+                          {% endfor %}
+                        </div>
+                      </div>
+                        {% if files %}
+                        <form id="selectVideo">
+                            <div class="text-right mb-4">
+                                <button type="submit" class="btn btn-primary">Embed Video</button>
+                            </div>
+                            <div class="row">
+                                {% for item in files %}
+                                    <div class="pb-1 col-md-3 image-library">
+                                        <input class="form-check-input" type="radio" name="videoSelect" id="videoSelect_{{item.id}}" value="{{ item.path_video.url }}">
+                                        <label id="{{forloop.counter}}" class="image-library-items" for="videoSelect_{{item.id}}">
+                                            <div class="image-library__thumb">
+                                                {% if item.path_thumb %}
+                                                    <img src="{{item.path_thumb.url}}">
+                                                {% endif %}
+                                            </div>
+                                            <p class="image-library__title mt-3">{{item.title}}</p>
+                                        </label>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            <div class="pagination">
+                                <span class="step-links">
+                                    {% if files.has_previous %}
+                                        <a class="pagination-item" role="button" page-href="1">&laquo; First</a>
+                                        <a class="pagination-item" role="button" page-href="{{ files.previous_page_number }}">Previous</a>
+                                    {% endif %}
+                            
+                                    <span class="current">
+                                        Page {{ files.number }} of {{ files.paginator.num_pages }}.
+                                    </span>
+                            
+                                    {% if files.has_next %}
+                                        <a class="pagination-item" role="button" page-href="{{ files.next_page_number }}">Next</a>
+                                        <a class="pagination-item" role="button" page-href="{{ files.paginator.num_pages }}">Last &raquo;</a>
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </form>  
+                        {% else %}
+                          <p class="text-center lead d-flex justify-content-center">No data</p>
+                        {% endif %}
+                    </div>  
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript">
+            // helper functions
+            function getUrlParam(paramName) {
+                var reParam = new RegExp('(?:[\?&]|&amp;)' + paramName + '=([^&]+)', 'i') ;
+                var match = window.location.search.match(reParam) ;
+ 
+                return (match && match.length > 1) ? match[1] : '' ;
+            }
+
+            const default_value = getUrlParam('q');
+            if (default_value) {
+                $('#search_input').val(default_value);
+            }
+
+            $('.pagination-item').click(function(e) {
+                e.preventDefault();
+                const page_href = $(this).attr('page-href')
+                const urlSearchParams = new URLSearchParams(window.location.search);
+                let params = {
+                    ...Object.fromEntries(urlSearchParams.entries()),
+                    page: page_href
+                };
+                const query = new URLSearchParams(params).toString();
+                window.location.href = `${window.location.pathname}?${query}`;
+            })
+            
+            $( "#searchForm" ).submit(function( event ) {
+                event.preventDefault();
+                var _inputs = $('#searchForm').serializeArray();
+                if(_inputs.length > 0) {
+                    const urlSearchParams = new URLSearchParams(window.location.search);
+                    let params = {
+                        ...Object.fromEntries(urlSearchParams.entries()),
+                        page: 1,
+                        q: _inputs[0].value
+                    };
+                    const query = new URLSearchParams(params).toString();
+                    window.location.href = `${window.location.pathname}?${query}`;
+                }
+            });
+            
+            $( "#selectVideo" ).submit(function( event ) {
+                event.preventDefault();
+                var _inputs = $('#selectVideo').serializeArray();
+                if (_inputs.length === 0) {
+                    alert("Please select video");
+                } else {
+                    var funcNum = getUrlParam('CKEditorFuncNum');
+                    var fileUrl = _inputs[0].value;
+                    window.opener.CKEDITOR.tools.callFunction(funcNum, fileUrl);
+                    window.close();
+                }
+            });
+        </script>
+    </body>
+</html>

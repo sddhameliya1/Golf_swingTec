@@ -1,0 +1,317 @@
+{% extends "layout_admin.html" %}
+{% block title %}Profile User{% endblock %}
+{% block content %}
+{% load static %}
+<div class="container pt-6">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card-group">
+                <div class="card p-4">
+                    <div class="card-body">
+                        <h1>Update Profile</h1>
+                        <p class="text-muted pt-2 pb-2">Update your profile</p>
+                        <form method="POST">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-3 align-self-center">
+                                        <div class="input-group">
+                                        <label>Email: </label>
+                                        </div>
+                                    </div><div class="col-md-9">
+                                        <div class="input-group mb-3">
+                                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                                            {{form.email}}
+                                        </div>
+                                        <span class="error text-danger pt-2" style="font-size: 12px;">{% for error in form.email.errors %}{{error}}{% endfor %}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 align-self-center">
+                                        <div class="input-group">
+                                        <label>Username: </label>
+                                        </div>
+                                    </div><div class="col-md-9">
+                                        <div class="input-group mb-3">
+                                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                                            {{form.username}}
+                                        </div>
+                                        <span class="error text-danger pt-2" style="font-size: 12px;">{% for error in form.username.errors %}{{error}}{% endfor %}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 align-self-center">
+                                        <div class="input-group">
+                                        <label>Country: </label>
+                                        </div>
+                                    </div><div class="col-md-9">
+                                        <div class="input-group mb-3">
+                                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                                            {{form.country}}
+                                        </div>
+                                        <span class="error text-danger pt-2" style="font-size: 12px;">{% for error in form.country.errors %}{{error}}{% endfor %}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 align-self-center">
+                                        <div class="input-group">
+                                        <label>State: </label>
+                                        </div>
+                                    </div><div class="col-md-9">
+                                        <div class="input-group mb-3">
+                                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                                            {{form.state}}
+                                        </div>
+                                        <span class="error text-danger pt-2" style="font-size: 12px;">{% for error in form.state.errors %}{{error}}{% endfor %}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 align-self-center">
+                                        <div class="input-group">
+                                        <label>City: </label>
+                                        </div>
+                                    </div><div class="col-md-9">
+                                        <div class="input-group mb-3">
+                                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                                            {{form.city}}
+                                        </div>
+                                        <span class="error text-danger pt-2" style="font-size: 12px;">{% for error in form.city.errors %}{{error}}{% endfor %}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 align-self-center">
+                                        <div class="input-group">
+                                        <label>Phone: </label>
+                                        </div>
+                                    </div><div class="col-md-9">
+                                        <div class="input-group mb-3">
+                                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                                            {{form.phone}}
+                                        </div>
+                                        <span class="error text-danger pt-2" style="font-size: 12px;">{% for error in form.phone.errors %}{{error}}{% endfor %}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 align-self-center">
+                                        <div class="input-group">
+                                        <label>Post code: </label>
+                                        </div>
+                                    </div><div class="col-md-9">
+                                        <div class="input-group mb-3">
+                                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                                            {{form.postcode}}
+                                        </div>
+                                        <span class="error text-danger pt-2" style="font-size: 12px;">{% for error in form.postcode.errors %}{{error}}{% endfor %}</span>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-3 align-self-center">
+                                        <div class="input-group">
+                                        <label>First name: </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-9 mb-3">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                                            {{form.firstname}}
+                                        </div>
+                                        <span class="error text-danger pt-2" style="font-size: 12px;">{% for error in form.firstname.errors %}{{error}}{% endfor %}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 align-self-center">
+                                        <div class="input-group">
+                                        <label>Last name: </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-9 mb-3">
+                                        <div class="input-group ">
+                                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                                            {{form.lastname}}
+                                        </div>
+                                        <span class="error text-danger pt-2" style="font-size: 12px;">{% for error in form.lastname.errors %}{{error}}{% endfor %}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 align-self-center">
+                                        <div class="input-group">
+                                        <label>Birthday: </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-9 mb-3">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                                            {{form.birthday}}
+                                        </div>
+                                        <span class="error text-danger pt-2" style="font-size: 12px;">{% for error in form.birthday.errors %}{{error}}{% endfor %}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 align-self-center">
+                                        <div class="input-group">
+                                        <label>Address: </label>
+                                        </div>
+                                    </div><div class="col-md-9 mb-3">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                                            {{form.address}}
+                                        </div>
+                                        <span class="error text-danger pt-2" style="font-size: 12px;">{% for error in form.address.errors %}{{error}}{% endfor %}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 align-self-center mb-2">
+                                        <div class="input-group">
+                                        <label>Gender: </label>
+                                        </div>
+                                    </div><div class="col-md-9 mt-2 mb-3">
+                                        <div class="input-group gender">
+                                            {{form.gender}}
+                                        </div>
+                                        <span class="error text-danger pt-2" style="font-size: 12px;">{% for error in form.gender.errors %}{{error}}{% endfor %}</span>
+                                    </div>
+                                </div>
+                                <!-- Active -->
+                                <div class="row pt-1 d-none">
+                                <div class="col-md-3 align-self-center">
+                                    <div class="input-group">
+                                    <label>Active: </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-9 mt-1 mb-3">
+                                    <div class="input-group">
+                                        {{form.is_active}}
+                                    </div>
+                                </div>
+                                </div>
+                                <!-- Coach/Member -->
+                                <div class="row pt-4 d-none">
+                                {% for group in profile.user.groups.all %}
+                                    {%  if 'member_group' == group.name %}
+                                    <div class="col-md-3 align-self-center mb-2">
+                                        <div class="input-group">
+                                        <label>Coach: </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-9">
+                                        <div class="input-group mb-3 gender">
+                                        {% for t in list_studen_of_coach %}
+                                            <a href="{% url 'profile-user' id=t.coach.id %}" >{{t.coach.username}} &ensp;</a>
+                                        {% endfor %}
+                                        </div>
+                                    </div>
+                                    {% else %}
+                                    <div class="col-md-3 align-self-center mb-2">
+                                        <div class="input-group">
+                                        <label>Student: </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="input-group mb-3 gender">
+                                        {{list_studen_of_coach|length}} student(s)
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="input-group mb-3 gender">
+                                        <a href="#" class="list-student">See more</a>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                {% endfor %}
+                                </div>
+                                
+                                <!-- Popup click picture  -->
+                                <div id="divImagePopup">
+                                {% include 'users/_user_popup.html' %}
+                                </div>
+                                <script>
+                                $(document).ready(function(){
+                                    $(".list-student").click(function(e){
+                                    // var id = $(this).attr("id");
+                                    var id = `{{ profile.user.pk }}`;
+                                    // console.log(id);
+                                    $.ajax({url:'/management/call-list-student-popup/', type: 'post', data: {'id': id},
+                                        beforeSend: function(){},
+                                        error: function(xhr,status,error){
+                                            console.log("false");
+                                        },
+                                        success: function(result,status,xhr){
+                                            console.log(status);
+                                            $("#divImagePopup").html(result);
+                                            $('#exampleModalCenter').modal('show');
+                                        },
+                                    });
+                                    });
+                                });
+                                </script>
+                            </div>
+                        </div>      
+                        <div class="row mt-3">
+                            <div class="col-8">
+                            {% for message in messages %}
+                                {% if message.level == 25 %}
+                                <p class="text-success">{{message}}</p>
+                                {% elif message.level == 40 %}
+                                <p class="text-danger">{{message}}</p>
+                                {% endif %}
+                            {% endfor %}
+                            </div>
+                            <div class="col-2">
+                            <a class="float-right btn btn-light btn-save" href="{% url 'list-user' %}">Back</a>
+                            </div>
+                            <div class="col-2">
+                            <button class="float-right btn btn-primary btn-save" type="submit" name="btn_save_profile">Save</button>
+                            </div>
+                            
+                        </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container pt-6">
+  <div class="row justify-content-center">
+    <div class="col-md-10">
+      <div class="card-group mt-4 mb-4">
+        <div class="card p-4">
+          <div class="card-body">
+            <h1>Upgrade Member to Coach</h1>
+            <p class="text-muted pt-2 pb-2">Upgrade Member to Coach and vice versa</p>
+            <form method="POST">
+              {% csrf_token %}
+              <div class="row">
+                <div class="form-group col-md-3 mr-5">
+                  <label class="is-coach">Is coach: </label>
+                  {{form_upgrade.is_coach}}
+                </div>
+                
+              </div>       
+              <div class="row">
+                <div class="col-8">
+                  {% for message in messages %}
+                    {% if message.level == 20 %}
+                      <p class="text-success">{{message}}</p>
+                    {% endif %}
+                  {% endfor %} 
+                </div>
+                <div class="col-2">
+                  <a class="float-right btn btn-light btn-save" href="{% url 'list-user' %}">Back</a>
+                </div>
+                <div class="col-2">
+                  <button class="float-right btn btn-primary btn-upgrade" type="submit" name="btn_empowerment">Upgrade</button>
+                </div>
+              </div>
+            </form> 
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock  %}

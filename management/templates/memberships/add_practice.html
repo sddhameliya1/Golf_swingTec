@@ -1,0 +1,119 @@
+{% extends "layout_admin.html" %}
+{% block title %}Add Practice Membership{% endblock %}
+{% block content %}
+{% load static %}
+<div class="container pt-6">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="card-group">
+        <div class="card p-4">
+          <div class="card-body">
+            <h1>Add Practice Membership</h1>
+            <p class="text-muted pt-2 pb-2">Add new Practice Membership</p>
+            <form method="POST">
+              {% csrf_token %}
+              <div class="row">
+                  <div class="col-md-12">
+                    <div class="row">
+                      <div class="col-md-3">
+                        <div class="input-group">
+                          <label>Title: </label>
+                        </div>
+                      </div><div class="col-md-9">
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                            {{form.title}}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-3">
+                        <div class="input-group">
+                          <label>Subtitle: </label>
+                        </div>
+                      </div><div class="col-md-9">
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                            {{form.subtitle}}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-3 align-self-center">
+                        <div class="input-group">
+                          <label>Price: </label>
+                        </div>
+                      </div><div class="col-md-9">
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                            {{form.price}}
+                            <script>
+                              $(document).ready(function() {
+                                $('#price_prac').on('input', function () {
+                                    this.value = this.value.match(/^\d+\.?\d{0,2}/);
+                                });
+                              })    
+                            </script>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-3 align-self-center">
+                        <div class="input-group">
+                          <label>Price off: </label>
+                        </div>
+                      </div><div class="col-md-9">
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                            {{form.price_off}}
+                            <script>
+                              $(document).ready(function() {
+                                $('#price_off_prac').on('input', function () {
+                                    this.value = this.value.match(/^\d+\.?\d{0,2}/);
+                                });
+                              })    
+                            </script>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-3 align-self-center">
+                        <div class="input-group">
+                          <label>Number of days: </label>
+                        </div>
+                      </div><div class="col-md-9">
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend"><span class="input-group-text"></span></div>
+                            {{form.number_of_days}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+              </div>               
+                
+              <div class="row mt-3">
+                <div class="col-6">
+                  {% for message in messages %}
+                    {% if message.level == 25 %}
+                      <p class="text-success mt-2">{{message}}</p>
+                    {% elif message.level == 40 %}
+                      <p class="text-danger">{{message}}</p>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+                <div class="col-3">
+                  <a href="{% url 'list-practice-membership' %}" class="btn btn-light btn-save-membership float-right">Back</a>
+                </div>
+                <div class="col-3">
+                  <button class="btn btn-primary btn-save-membership" type="submit" name="btn_save_profile">Save</button>
+                </div>
+                
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock  %}

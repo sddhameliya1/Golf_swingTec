@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}" />
+    <link rel="stylesheet" type="text/css" href="{% static 'css/custom.css' %}" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/cropped-golftec-icon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{% static 'img/cropped-golftec-icon-192x192.png' %}">
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-118965717-3"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'UA-118965717-3');
+      gtag('config', 'UA-118965717-5');
+    </script>
+  </head>
+  <body class="c-app flex-row align-items-center">
+    {% block content %}{% endblock %}
+    <script src="{% static 'node_modules/@coreui/coreui/dist/js/coreui.bundle.min.js' %}"></script>
+    <script src="{% static 'node_modules/@coreui/icons/js/svgxuse.min.js' %}"></script>
+  </body>
+</html>

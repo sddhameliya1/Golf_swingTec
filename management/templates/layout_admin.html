@@ -1,0 +1,207 @@
+{% load static %}
+<!DOCTYPE html>
+<!--
+* CoreUI - Free Bootstrap Admin Template
+* @version v3.2.0
+* @link https://coreui.io
+* Copyright (c) 2020 creativeLabs Łukasz Holeczek
+* Licensed under MIT (https://coreui.io/license)
+-->
+<html lang="en">
+  <head>
+    <base href="./">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <meta name="description" content="GolfTec">
+    <meta name="author" content="GolfTec">
+    <meta name="keyword" content="GolfTec">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/cropped-golftec-icon-32x32.png' %}">
+    <link rel="manifest" href="{% static 'assets/favicon/manifest.json' %}">
+    <!-- Main styles for this application-->
+    <link href="{% static 'css/style.css'%}" rel="stylesheet">
+    <link href="{% static 'css/custom.css'%}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap-tagsinput.css'%}" rel="stylesheet">
+    <!-- Global site tag (gtag.js) - Google Analytics-->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-118965717-3"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.2/jquery-confirm.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.2/jquery-confirm.min.js"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      // Shared ID
+      gtag('config', 'UA-118965717-3');
+      // Bootstrap ID
+      gtag('config', 'UA-118965717-5');
+    </script>
+    <link href="{% static 'vendors/@coreui/chartjs/css/coreui-chartjs.css'%}" rel="stylesheet">
+  </head>
+  <body class="c-app">
+    <div class="c-sidebar c-sidebar-dark c-sidebar-fixed c-sidebar-lg-show" id="sidebar">
+      <a class="c-sidebar-brand d-lg-down-none" href="/">
+        <img id="img-logo" src="{% static 'img/golftec_logo_clean.png'%}" width="130" height="35">
+      </a>
+      <ul class="c-sidebar-nav">
+        <li class="c-sidebar-nav-item d-none"><a aria-current="page" class="c-sidebar-nav-link c-active" tabindex="0" href="#/dashboard"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-sidebar-nav-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M425.706,142.294A240,240,0,0,0,16,312v88H160V368H48V312c0-114.691,93.309-208,208-208s208,93.309,208,208v56H352v32H496V312A238.432,238.432,0,0,0,425.706,142.294Z" class="ci-primary"></path><rect width="32" height="32" x="80" y="264" fill="var(--ci-primary-color, currentColor)" class="ci-primary"></rect><rect width="32" height="32" x="240" y="128" fill="var(--ci-primary-color, currentColor)" class="ci-primary"></rect><rect width="32" height="32" x="136" y="168" fill="var(--ci-primary-color, currentColor)" class="ci-primary"></rect><rect width="32" height="32" x="400" y="264" fill="var(--ci-primary-color, currentColor)" class="ci-primary"></rect><path fill="var(--ci-primary-color, currentColor)" d="M297.222,335.1l69.2-144.173-28.85-13.848L268.389,321.214A64.141,64.141,0,1,0,297.222,335.1ZM256,416a32,32,0,1,1,32-32A32.036,32.036,0,0,1,256,416Z" class="ci-primary"></path></svg>Dashboard<span class="badge badge-info">NEW</span></a></li>
+        <li class="c-sidebar-nav-title">Users</li>
+        <li class="c-sidebar-nav-item">
+          <a class="c-sidebar-nav-link" href="{% url 'list-user' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-sidebar-nav-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M394.633,220.663,269.475,25.174a16,16,0,0,0-26.95,0L117.364,220.665A170.531,170.531,0,0,0,84.1,322.3c0,94.785,77.113,171.9,171.9,171.9s171.9-77.113,171.9-171.9A170.519,170.519,0,0,0,394.633,220.663ZM256,462.2c-77.14,0-139.9-62.758-139.9-139.9a138.758,138.758,0,0,1,27.321-83.058q.319-.432.608-.884L256,63.475,367.967,238.359q.288.453.608.884A138.754,138.754,0,0,1,395.9,322.3C395.9,399.441,333.14,462.2,256,462.2Z" class="ci-primary"></path></svg>
+             List User</a>
+        </li>
+        <li class="c-sidebar-nav-title">Payments</li>
+        <li class="c-sidebar-nav-item">
+          <a class="c-sidebar-nav-link" href="{% url 'list-payment' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-sidebar-nav-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M394.633,220.663,269.475,25.174a16,16,0,0,0-26.95,0L117.364,220.665A170.531,170.531,0,0,0,84.1,322.3c0,94.785,77.113,171.9,171.9,171.9s171.9-77.113,171.9-171.9A170.519,170.519,0,0,0,394.633,220.663ZM256,462.2c-77.14,0-139.9-62.758-139.9-139.9a138.758,138.758,0,0,1,27.321-83.058q.319-.432.608-.884L256,63.475,367.967,238.359q.288.453.608.884A138.754,138.754,0,0,1,395.9,322.3C395.9,399.441,333.14,462.2,256,462.2Z" class="ci-primary"></path></svg>
+             List Payment</a>
+        </li>
+        <li class="c-sidebar-nav-item">
+          <a class="c-sidebar-nav-link" href="{% url 'video_course_list_payment_log_view' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-sidebar-nav-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M394.633,220.663,269.475,25.174a16,16,0,0,0-26.95,0L117.364,220.665A170.531,170.531,0,0,0,84.1,322.3c0,94.785,77.113,171.9,171.9,171.9s171.9-77.113,171.9-171.9A170.519,170.519,0,0,0,394.633,220.663ZM256,462.2c-77.14,0-139.9-62.758-139.9-139.9a138.758,138.758,0,0,1,27.321-83.058q.319-.432.608-.884L256,63.475,367.967,238.359q.288.453.608.884A138.754,138.754,0,0,1,395.9,322.3C395.9,399.441,333.14,462.2,256,462.2Z" class="ci-primary"></path></svg>
+             Video course payment list</a>
+        </li>
+        <li class="c-sidebar-nav-title">Video courses</li>
+        <li class="c-sidebar-nav-item">
+          <a class="c-sidebar-nav-link" href="{% url 'video_course_list_all_view' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-sidebar-nav-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M394.633,220.663,269.475,25.174a16,16,0,0,0-26.95,0L117.364,220.665A170.531,170.531,0,0,0,84.1,322.3c0,94.785,77.113,171.9,171.9,171.9s171.9-77.113,171.9-171.9A170.519,170.519,0,0,0,394.633,220.663ZM256,462.2c-77.14,0-139.9-62.758-139.9-139.9a138.758,138.758,0,0,1,27.321-83.058q.319-.432.608-.884L256,63.475,367.967,238.359q.288.453.608.884A138.754,138.754,0,0,1,395.9,322.3C395.9,399.441,333.14,462.2,256,462.2Z" class="ci-primary"></path></svg>
+             Add video courses</a>
+        </li>
+        <li class="c-sidebar-nav-title">Images Library</li>
+        <li class="c-sidebar-nav-item">
+          <a class="c-sidebar-nav-link" href="{% url 'list-images-library' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-sidebar-nav-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M394.633,220.663,269.475,25.174a16,16,0,0,0-26.95,0L117.364,220.665A170.531,170.531,0,0,0,84.1,322.3c0,94.785,77.113,171.9,171.9,171.9s171.9-77.113,171.9-171.9A170.519,170.519,0,0,0,394.633,220.663ZM256,462.2c-77.14,0-139.9-62.758-139.9-139.9a138.758,138.758,0,0,1,27.321-83.058q.319-.432.608-.884L256,63.475,367.967,238.359q.288.453.608.884A138.754,138.754,0,0,1,395.9,322.3C395.9,399.441,333.14,462.2,256,462.2Z" class="ci-primary"></path></svg>
+             Add images</a>
+        </li>
+        <li class="c-sidebar-nav-title">Lessons</li>
+        <li class="c-sidebar-nav-item">
+          <a class="c-sidebar-nav-link" href="{% url 'list-lesson' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-sidebar-nav-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M394.633,220.663,269.475,25.174a16,16,0,0,0-26.95,0L117.364,220.665A170.531,170.531,0,0,0,84.1,322.3c0,94.785,77.113,171.9,171.9,171.9s171.9-77.113,171.9-171.9A170.519,170.519,0,0,0,394.633,220.663ZM256,462.2c-77.14,0-139.9-62.758-139.9-139.9a138.758,138.758,0,0,1,27.321-83.058q.319-.432.608-.884L256,63.475,367.967,238.359q.288.453.608.884A138.754,138.754,0,0,1,395.9,322.3C395.9,399.441,333.14,462.2,256,462.2Z" class="ci-primary"></path></svg>
+             Add Lessons</a>
+        </li>
+        <li class="c-sidebar-nav-title">Exercises Library</li>
+        <li class="c-sidebar-nav-item">
+          <a class="c-sidebar-nav-link" href="{% url 'list-exercise' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-sidebar-nav-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M394.633,220.663,269.475,25.174a16,16,0,0,0-26.95,0L117.364,220.665A170.531,170.531,0,0,0,84.1,322.3c0,94.785,77.113,171.9,171.9,171.9s171.9-77.113,171.9-171.9A170.519,170.519,0,0,0,394.633,220.663ZM256,462.2c-77.14,0-139.9-62.758-139.9-139.9a138.758,138.758,0,0,1,27.321-83.058q.319-.432.608-.884L256,63.475,367.967,238.359q.288.453.608.884A138.754,138.754,0,0,1,395.9,322.3C395.9,399.441,333.14,462.2,256,462.2Z" class="ci-primary"></path></svg>
+             Add Exercises</a>
+        </li>
+        <li class="c-sidebar-nav-title">Seven stage swing library</li>
+        <li class="c-sidebar-nav-item">
+          <a class="c-sidebar-nav-link" href="{% url 'list-stage-swing' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-sidebar-nav-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M394.633,220.663,269.475,25.174a16,16,0,0,0-26.95,0L117.364,220.665A170.531,170.531,0,0,0,84.1,322.3c0,94.785,77.113,171.9,171.9,171.9s171.9-77.113,171.9-171.9A170.519,170.519,0,0,0,394.633,220.663ZM256,462.2c-77.14,0-139.9-62.758-139.9-139.9a138.758,138.758,0,0,1,27.321-83.058q.319-.432.608-.884L256,63.475,367.967,238.359q.288.453.608.884A138.754,138.754,0,0,1,395.9,322.3C395.9,399.441,333.14,462.2,256,462.2Z" class="ci-primary"></path></svg>
+             Add Stage Swing</a>
+        </li>
+        <li class="c-sidebar-nav-title">Videos Library</li>
+        <li class="c-sidebar-nav-item">
+          <a class="c-sidebar-nav-link" href="{% url 'list-video' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-sidebar-nav-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M394.633,220.663,269.475,25.174a16,16,0,0,0-26.95,0L117.364,220.665A170.531,170.531,0,0,0,84.1,322.3c0,94.785,77.113,171.9,171.9,171.9s171.9-77.113,171.9-171.9A170.519,170.519,0,0,0,394.633,220.663ZM256,462.2c-77.14,0-139.9-62.758-139.9-139.9a138.758,138.758,0,0,1,27.321-83.058q.319-.432.608-.884L256,63.475,367.967,238.359q.288.453.608.884A138.754,138.754,0,0,1,395.9,322.3C395.9,399.441,333.14,462.2,256,462.2Z" class="ci-primary"></path></svg>
+            Add videos</a>
+        </li>
+        <li class="c-sidebar-nav-item">
+          <a class="c-sidebar-nav-link" href="{% url 'list-category-video' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-sidebar-nav-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M394.633,220.663,269.475,25.174a16,16,0,0,0-26.95,0L117.364,220.665A170.531,170.531,0,0,0,84.1,322.3c0,94.785,77.113,171.9,171.9,171.9s171.9-77.113,171.9-171.9A170.519,170.519,0,0,0,394.633,220.663ZM256,462.2c-77.14,0-139.9-62.758-139.9-139.9a138.758,138.758,0,0,1,27.321-83.058q.319-.432.608-.884L256,63.475,367.967,238.359q.288.453.608.884A138.754,138.754,0,0,1,395.9,322.3C395.9,399.441,333.14,462.2,256,462.2Z" class="ci-primary"></path></svg>
+            All category</a>
+        </li>
+        <li class="c-sidebar-nav-title">Memberships Options</li>
+        <li class="c-sidebar-nav-item">
+          <a class="c-sidebar-nav-link" href="{% url 'list-practice-membership' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-sidebar-nav-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M394.633,220.663,269.475,25.174a16,16,0,0,0-26.95,0L117.364,220.665A170.531,170.531,0,0,0,84.1,322.3c0,94.785,77.113,171.9,171.9,171.9s171.9-77.113,171.9-171.9A170.519,170.519,0,0,0,394.633,220.663ZM256,462.2c-77.14,0-139.9-62.758-139.9-139.9a138.758,138.758,0,0,1,27.321-83.058q.319-.432.608-.884L256,63.475,367.967,238.359q.288.453.608.884A138.754,138.754,0,0,1,395.9,322.3C395.9,399.441,333.14,462.2,256,462.2Z" class="ci-primary"></path></svg>
+             Practice Membership</a>
+        </li>
+        <li class="c-sidebar-nav-item">
+          <a class="c-sidebar-nav-link" href="{% url 'list-lesson-membership' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-sidebar-nav-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M394.633,220.663,269.475,25.174a16,16,0,0,0-26.95,0L117.364,220.665A170.531,170.531,0,0,0,84.1,322.3c0,94.785,77.113,171.9,171.9,171.9s171.9-77.113,171.9-171.9A170.519,170.519,0,0,0,394.633,220.663ZM256,462.2c-77.14,0-139.9-62.758-139.9-139.9a138.758,138.758,0,0,1,27.321-83.058q.319-.432.608-.884L256,63.475,367.967,238.359q.288.453.608.884A138.754,138.754,0,0,1,395.9,322.3C395.9,399.441,333.14,462.2,256,462.2Z" class="ci-primary"></path></svg>
+             Lesson Membership</a>
+        </li>
+      </ul>
+      <button id="btn-show-hide-sidebar" class="c-sidebar-minimizer c-class-toggler" type="button" data-target="_parent" data-class="c-sidebar-minimized"></button>
+    </div>
+    <div class="c-wrapper c-fixed-components">
+      <header class="c-header c-header-light c-header-fixed c-header-with-subheader">
+        <button class="c-header-toggler c-class-toggler d-lg-none mfe-auto" type="button" data-target="#sidebar" data-class="c-sidebar-show">
+        </button><a class="c-header-brand d-lg-none" href="#">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-sidebar-nav-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M394.633,220.663,269.475,25.174a16,16,0,0,0-26.95,0L117.364,220.665A170.531,170.531,0,0,0,84.1,322.3c0,94.785,77.113,171.9,171.9,171.9s171.9-77.113,171.9-171.9A170.519,170.519,0,0,0,394.633,220.663ZM256,462.2c-77.14,0-139.9-62.758-139.9-139.9a138.758,138.758,0,0,1,27.321-83.058q.319-.432.608-.884L256,63.475,367.967,238.359q.288.453.608.884A138.754,138.754,0,0,1,395.9,322.3C395.9,399.441,333.14,462.2,256,462.2Z" class="ci-primary"></path></svg>
+        </a>
+        <button class="c-header-toggler c-class-toggler mfs-3 d-md-down-none " type="button" data-target="#sidebar" data-class="c-sidebar-lg-show" responsive="true">
+          <span class="c-header-toggler-icon"></span>
+        </button>
+        <ul class="c-header-nav d-md-down-none">
+          <!-- <li class="c-header-nav-item px-3"><a class="c-header-nav-link" href="#">Dashboard</a></li>
+          <li class="c-header-nav-item px-3"><a class="c-header-nav-link" href="#">Users</a></li>
+          <li class="c-header-nav-item px-3"><a class="c-header-nav-link" href="#">Settings</a></li> -->
+        </ul>
+        <ul class="c-header-nav ml-auto mr-4">
+          <!-- <li class="c-header-nav-item d-md-down-none mx-2"><a class="c-header-nav-link" href="#">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M450.27,348.569,406.6,267.945V184c0-83.813-68.187-152-152-152s-152,68.187-152,152v83.945L58.928,348.568A24,24,0,0,0,80.031,384h86.935c-.238,2.636-.367,5.3-.367,8a88,88,0,0,0,176,0c0-2.7-.129-5.364-.367-8h86.935a24,24,0,0,0,21.1-35.431ZM310.6,392a56,56,0,1,1-111.419-8H310.018A56.14,56.14,0,0,1,310.6,392ZM93.462,352,134.6,276.055V184a120,120,0,0,1,240,0v92.055L415.736,352Z" class="ci-primary"></path></svg>
+            </a>
+          </li>
+          <li class="c-header-nav-item d-md-down-none mx-2"><a class="c-header-nav-link" href="#">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-icon" role="img"><rect width="264" height="32" x="208" y="80" fill="var(--ci-primary-color, currentColor)" class="ci-primary"></rect><path fill="var(--ci-primary-color, currentColor)" d="M40,96a64,64,0,1,0,64-64A64.072,64.072,0,0,0,40,96Zm64-32A32,32,0,1,1,72,96,32.036,32.036,0,0,1,104,64Z" class="ci-primary"></path><rect width="264" height="32" x="208" y="240" fill="var(--ci-primary-color, currentColor)" class="ci-primary"></rect><path fill="var(--ci-primary-color, currentColor)" d="M104,320a64,64,0,1,0-64-64A64.072,64.072,0,0,0,104,320Zm0-96a32,32,0,1,1-32,32A32.036,32.036,0,0,1,104,224Z" class="ci-primary"></path><rect width="264" height="32" x="208" y="400" fill="var(--ci-primary-color, currentColor)" class="ci-primary"></rect><path fill="var(--ci-primary-color, currentColor)" d="M104,480a64,64,0,1,0-64-64A64.072,64.072,0,0,0,104,480Zm0-96a32,32,0,1,1-32,32A32.036,32.036,0,0,1,104,384Z" class="ci-primary"></path></svg>
+            </a>
+          </li>
+          <li class="c-header-nav-item d-md-down-none mx-2"><a class="c-header-nav-link" href="#">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-icon" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M274.6,25.623a32.006,32.006,0,0,0-37.2,0L16,183.766V496H496V183.766ZM464,402.693,339.97,322.96,464,226.492ZM256,51.662,454.429,193.4,311.434,304.615,256,268.979l-55.434,35.636L57.571,193.4ZM48,226.492,172.03,322.96,48,402.693ZM464,464H48V440.735L256,307.021,464,440.735Z" class="ci-primary"></path></svg>
+            </a>
+          </li> -->
+          <li class="c-header-nav-item dropdown"><a class="c-header-nav-link" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+              <div class="c-avatar">
+                <img class="c-avatar-img" src="{% static 'img/avatar.png'%}" alt="user">   
+              </div>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right pt-0">
+              <div class="dropdown-header bg-light py-2"><strong>Settings</strong>
+              </div>
+              <a class="dropdown-item" href="{% url 'update-profile' %}">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-icon mfe-2" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M411.6,343.656l-72.823-47.334,27.455-50.334A80.23,80.23,0,0,0,376,207.681V128a112,112,0,0,0-224,0v79.681a80.236,80.236,0,0,0,9.768,38.308l27.455,50.333L116.4,343.656A79.725,79.725,0,0,0,80,410.732V496H448V410.732A79.727,79.727,0,0,0,411.6,343.656ZM416,464H112V410.732a47.836,47.836,0,0,1,21.841-40.246l97.66-63.479-41.64-76.341A48.146,48.146,0,0,1,184,207.681V128a80,80,0,0,1,160,0v79.681a48.146,48.146,0,0,1-5.861,22.985L296.5,307.007l97.662,63.479h0A47.836,47.836,0,0,1,416,410.732Z" class="ci-primary"></path></svg>
+                 Profile</a>
+              <a class="dropdown-item" href="{% url 'change-password' %}">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-icon mfe-2" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M384,200V144a128,128,0,0,0-256,0v56H88V328c0,92.635,75.364,168,168,168s168-75.365,168-168V200ZM160,144a96,96,0,0,1,192,0v56H160ZM392,328c0,74.99-61.01,136-136,136s-136-61.01-136-136V232H392Z" class="ci-primary"></path></svg>
+                Change Password</a>
+              <div class="dropdown-divider"></div><a class="dropdown-item" href="#">
+                <!-- Logout  -->
+                <a class="dropdown-item" href="{% url 'logout' %}">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="c-icon mfe-2" role="img"><path fill="var(--ci-primary-color, currentColor)" d="M384,200V144a128,128,0,0,0-256,0v56H88V328c0,92.635,75.364,168,168,168s168-75.365,168-168V200ZM160,144a96,96,0,0,1,192,0v56H160ZM392,328c0,74.99-61.01,136-136,136s-136-61.01-136-136V232H392Z" class="ci-primary"></path></svg>
+                   Logout
+                </a>
+            </div>
+          </li>
+        </ul>
+      </header>
+      <div class="c-body">
+        <main class="c-main pt-0">
+          {% block content %}{% endblock %}
+        </main>
+        <footer class="c-footer">
+          <div class="ml-auto">Powered by&nbsp;<a href="https://golftec-admin.pscds.com/">GolfTec</a></div>
+        </footer>
+      </div>
+    </div>
+    <script> 
+      $("#btn-show-hide-sidebar").click(function() {
+        if ($(".c-app > #sidebar").hasClass("c-sidebar-minimized") == true){
+            $('#img-logo').hide();
+        }
+        else{
+          $('#img-logo').show();
+        }
+      });
+        
+    </script>
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+    <!-- CoreUI and necessary plugins-->
+    <script src="{% static 'vendors/@coreui/coreui/js/coreui.bundle.min.js'%}"></script>
+    <!--[if IE]><!-->
+    <script src="{% static 'vendors/@coreui/icons/js/svgxuse.min.js'%}"></script>
+    <!--<![endif]-->
+    <!-- Plugins and scripts required by this view-->
+    <script src="{% static 'vendors/@coreui/chartjs/js/coreui-chartjs.bundle.js'%}"></script>
+    <script src="{% static 'vendors/@coreui/utils/js/coreui-utils.js'%}"></script>
+    <script src="{% static 'js/main.js'%}"></script>
+    <script src="{% static 'js/bootstrap-tagsinput.js'%}"></script>
+  </body>
+</html>

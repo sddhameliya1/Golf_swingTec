@@ -1,0 +1,149 @@
+{% extends "layout_admin.html" %}
+{% block title %}Detail Payment Logs{% endblock %}
+{% block content %}
+{% load static %}
+<div class="container pt-6">
+  <div class="row justify-content-center">
+    <div class="col-md-10">
+      <div class="card-group">
+        <div class="card p-4">
+          <div class="card-body">
+            <h1>Detail Payment Log</h1>
+            <p class="text-muted pt-2 pb-2">Detail payment logs</p>
+            <div class="row detail-payment">
+                <div class="col-md-6">
+                    <div class="row mb-2">
+                        <div class="col-md-5">
+                        <div class="input-group">
+                            <label class="font-weight-bolder">Email: </label>
+                        </div>
+                        </div><div class="col-md-7">
+                        <div class="input-group mb-3">
+                            <a class="logo-blue-color" href="{% url 'profile-user' id=item.user_id.id %}" >{{item.user_id.email}}</a>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-5 align-self-center">
+                        <div class="input-group">
+                            <label class="font-weight-bolder">Started at: </label>
+                        </div>
+                        </div><div class="col-md-7">
+                        <div class="input-group mb-3">
+                            {{item.started_at}}
+                        </div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-5 align-self-center">
+                        <div class="input-group">
+                            <label class="font-weight-bolder">Ended at: </label>
+                        </div>
+                        </div><div class="col-md-7">
+                        <div class="input-group mb-3">
+                            {{item.ended_at}}
+                        </div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-5 align-self-center">
+                        <div class="input-group">
+                            <label class="font-weight-bolder">Created at: </label>
+                        </div>
+                        </div><div class="col-md-7">
+                        <div class="input-group mb-3">
+                            {{item.created_at}}
+                        </div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-5 align-self-center">
+                        <div class="input-group">
+                            <label class="font-weight-bolder">Updated at: </label>
+                        </div>
+                        </div><div class="col-md-7">
+                        <div class="input-group mb-3">
+                            {{item.updated_at}}
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row mb-2">
+                        <div class="col-md-5">
+                            <div class="input-group">
+                            <label class="font-weight-bolder">Practice membership: </label>
+                            </div>
+                        </div><div class="col-md-7">
+                            <div class="input-group mb-3">
+                                {{item.practice_membership_id}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-5 align-self-center">
+                            <div class="input-group">
+                            <label class="font-weight-bolder" >Lesson Membership: </label>
+                            </div>
+                        </div><div class="col-md-7">
+                            <div class="input-group mb-3">
+                                {{item.lesson_membership_id}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-5 align-self-center">
+                        <div class="input-group">
+                            <label class="font-weight-bolder">Paid: </label>
+                        </div>
+                        </div><div class="col-md-7">
+                        <div class="input-group mb-3">
+                            {{item.paid}}
+                        </div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-5 align-self-center">
+                        <div class="input-group">
+                            <label class="font-weight-bolder">Paid at: </label>
+                        </div>
+                        </div><div class="col-md-7">
+                        <div class="input-group mb-3">
+                            {{item.paid_at}}
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+            <h3 class="font-weight-bolder mt-4">Paypal log: </h3>
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    {% for key, value in paypal_log.items %}
+                        <!-- <li><a href="{{key}}">{{value}}</a></li> -->
+                        <div class="row mb-2">
+                            <div class="col-md-4 align-self-center">
+                            <div class="input-group">
+                                <label class="font-weight-bolder">{{key}}: </label>
+                            </div>
+                            </div><div class="col-md-8">
+                            <div class="input-group mb-3 text-break">
+                                {{value}}
+                            </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                    
+                </div>
+            </div>
+            <div class="row mt-1">
+                <div class="col-12">
+                <a href="{% url 'list-payment' %}" class="btn btn-light btn-save-membership float-right">Back</a>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock  %}
