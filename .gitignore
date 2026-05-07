@@ -1,8 +1,8 @@
-# Environment variables
+# Environment variables - MUST be ignored (contains sensitive credentials)
 .env
 !.env.example
 
-# Python
+# Python compiled files
 __pycache__/
 *.py[cod]
 *$py.class
@@ -12,23 +12,32 @@ __pycache__/
 dist/
 build/
 
-# Virtual Environment
+# Virtual Environment directories
 venv/
 env/
 ENV/
 .venv
+env.bak/
+venv.bak/
 
-# Django
+# Django - Log files (you have 35GB+ of logs)
 *.log
 logs/
 *.pot
 *.pyo
+
+# Django - Media uploads (user uploaded content)
 media/
+
+# Django - Collected static files
 staticfiles/
+static_root/
+
+# Django - Database files
 db.sqlite3
 db.sqlite3-journal
 
-# IDE
+# IDE and Editor files
 .vscode/
 .idea/
 *.swp
@@ -37,8 +46,10 @@ db.sqlite3-journal
 .project
 .pydevproject
 .settings/
+*.sublime-project
+*.sublime-workspace
 
-# OS
+# macOS files
 .DS_Store
 .DS_Store?
 ._*
@@ -48,13 +59,17 @@ ehthumbs.db
 Thumbs.db
 desktop.ini
 
-# Temporary files
+# Windows files
+*.lnk
+
+# Temporary files and directories
 tmp/
 temp/
 *.tmp
 *.temp
+*.tempfile
 
-# Coverage reports
+# Python test and coverage
 htmlcov/
 .tox/
 .coverage
@@ -64,14 +79,11 @@ nosetests.xml
 coverage.xml
 *.cover
 .hypothesis/
+.pytest_cache/
 
 # Translations
 *.mo
 *.pot
-
-# Migrations (uncomment if you want to ignore migrations)
-# */migrations/*.py
-# !**/migrations/__init__.py
 
 # Jupyter Notebook
 .ipynb_checkpoints
@@ -79,17 +91,68 @@ coverage.xml
 # pyenv
 .python-version
 
-# Celery
+# Celery beat schedule files
 celerybeat-schedule
+celerybeat-schedule.db
 celerybeat.pid
 
 # SSL certificates
 *.crt
 *.pem
 *.key
+*.p12
 
 # Debug files
 *.dump
 
-# Local development
+# Local development settings
 *.local
+*.local.py
+
+# Redis dump
+dump.rdb
+
+# Node modules (if any frontend build tools)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Package manager locks (keep if you use them)
+# package-lock.json
+# yarn.lock
+
+# Docker
+.dockerenv
+.docker/
+docker-compose.override.yml
+
+# Secrets and credentials
+*.secret
+*.secrets
+secrets/
+keys/
+*.key.pem
+*.cert.pem
+
+# OS generated files
+.Spotlight-V100
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDouble
+.LabelSetter
+
+# IDE specific - PyCharm
+.idea/
+*.iml
+
+# IDE specific - VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Database migrations - UNCOMMENT IF NEEDED
+# */migrations/*.py
+# !**/migrations/__init__.py
